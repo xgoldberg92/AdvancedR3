@@ -1,6 +1,6 @@
 ---
 title: "Draft Quarto document"
-author: "Your Name"
+author: "Xenia Goldberg Dahl"
 format: html
 ---
 
@@ -11,10 +11,39 @@ format: html
 #| include: false
 
 library(tidyverse)
+library(targets)
+
+tar_config_set(store = here::here("_targets"))
+cv_risk <- tar_read(cv_risk)
+
+source(here::here("R/functions.R"))
 ```
 
-Can write normal text here.
+## Making a table
 
 ```{r}
-# Code chunk
+cv_risk |>
+  select(where(is.numeric)) |>
+  pivot_longer(everything()) |>
+  group_by(name) |>
+  summarise(across(value, list(mean = mean, sd = sd)))
+```
+
+
+```{r}
+#' Descriptive table
+#'
+#' @param cv_risk raw data 
+#'
+#' @returns a data.frame/tibble
+
+create_table_descriptive_stats <- function(data) {
+  data |>
+    dplyr::select(where(is.numeric)) |>
+    tidyr::pivot_longer(everything()) |>
+    dplyr::group_by(name) |>
+    dplyr::summarise(across(value, list(mean = mean, sd = sd)))
+}
+
+create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
