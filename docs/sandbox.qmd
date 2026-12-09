@@ -61,7 +61,6 @@ cv_risk |>
 
 
 ```{r}
-
 #' Plot logical variables
 #'
 #' @param cv-risk raw data
@@ -79,11 +78,3 @@ create_plot_counts <- function(data) {
 
 create_plot_counts(targets::tar_read(cv_risk))
 ```
-
-
-
-
-
-
-
-

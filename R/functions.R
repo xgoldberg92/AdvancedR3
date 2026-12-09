@@ -1,5 +1,5 @@
 ## Library for our functions from the console
-#source(here::here("R/functions.R"))
+# source(here::here("R/functions.R"))
 
 #' Descriptive table
 #'
@@ -39,9 +39,7 @@ create_plot_counts <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.logical)) |>
     tidyr::pivot_longer(tidyselect::everything()) |>
-    ggplot2::ggplot(aes(x = value)) +
-    geom_bar() +
-    facet_wrap(vars(name))
+    ggplot2::ggplot(ggplot2::aes(x = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(dplyr::vars(name))
 }
-
-
