@@ -34,3 +34,13 @@ tar_read(table_descriptive_stats) |>
 
 tar_read(plot_counts)
 ```
+
+## Results: Models
+```{r}
+#| label: tbl-models-results
+#| tbl-cap: "Models Results"
+
+tar_read(table_models_results)|>
+  knitr::kable()
+```
+
