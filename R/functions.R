@@ -73,3 +73,16 @@ fit_model <- function(data, model) {
       .before = tidyselect::everything()
     )
 }
+
+#' Function to fit all models to a given dataframe
+#'
+#' @param models_list List of models to fit
+#' @param data Dataframe to fit the models to
+#'
+#' @returns A dataframe with results from all models
+
+fit_all_models <- function(models_list, data) {
+  models_list |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    purrr::list_rbind()
+}
