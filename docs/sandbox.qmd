@@ -58,3 +58,32 @@ cv_risk |>
   geom_bar() +
   facet_wrap(vars(name))
 ```
+
+
+```{r}
+
+#' Plot logical variables
+#'
+#' @param cv-risk raw data
+#'
+#' @returns a plot object
+
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(tidyselect::everything()) |>
+    ggplot2::ggplot(aes(x = value)) +
+    geom_bar() +
+    facet_wrap(vars(name))
+}
+
+create_plot_counts(targets::tar_read(cv_risk))
+```
+
+
+
+
+
+
+
+

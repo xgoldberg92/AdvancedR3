@@ -28,3 +28,20 @@ create_table_descriptive_stats <- function(data) {
     # the table.
     dplyr::select(Variable = name, `Mean SD` = MeanSD)
 }
+
+#' Plot logical variables
+#'
+#' @param cv-risk raw data
+#'
+#' @returns a plot object
+
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(tidyselect::everything()) |>
+    ggplot2::ggplot(aes(x = value)) +
+    geom_bar() +
+    facet_wrap(vars(name))
+}
+
+
