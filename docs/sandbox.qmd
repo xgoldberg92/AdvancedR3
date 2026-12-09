@@ -73,8 +73,28 @@ create_plot_counts <- function(data) {
     tidyr::pivot_longer(tidyselect::everything()) |>
     ggplot2::ggplot(aes(x = value)) +
     geom_bar() +
-    facet_wrap(vars(name))
+    facet_wrap(vars(name)) +
+    theme_classic() +
+    labs(y = "counts")
 }
 
 create_plot_counts(targets::tar_read(cv_risk))
+```
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+str(model)
+all.vars(model)
+
+# subset the data needed for the model
+data <- cv_risk
+
+subsetted_data <- data |>
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
 ```
