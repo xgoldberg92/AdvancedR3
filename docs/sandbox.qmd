@@ -152,18 +152,18 @@ fit_model <- function(data, model) {
 
 ```{r}
 list(
-  outcome_death ~ score2_10y+age,
+  outcome_death ~ score2_10y + age,
   outcome_death ~ score2_10y
-  ) |> 
-  map(\(model) fit_model(data, model)) |> 
+) |>
+  map(\(model) fit_model(data, model)) |>
   list_rbind()
 ```
 
 ```{r}
 models <- list(
-  outcome_death ~ score2_10y+age,
+  outcome_death ~ score2_10y + age,
   outcome_death ~ score2_10y
-  )
+)
 
 #' Function to fit all models to a given dataframe
 #'
@@ -173,14 +173,15 @@ models <- list(
 #' @returns A dataframe with results from all models
 
 fit_all_models <- function(models_list, data) {
-  models_list |> purrr::map(\(model) fit_model(data, model)) |>
+  models_list |>
+    purrr::map(\(model) fit_model(data, model)) |>
     purrr::list_rbind()
 }
 ```
 
 ## Extracting info from the formula
 ```{r}
-tar_read(table_models_results) |> 
+tar_read(table_models_results) |>
   mutate(
     outcome = word(model, 1),
     predictor = word(model, 3),
@@ -188,3 +189,24 @@ tar_read(table_models_results) |>
   )
 ```
 
+## Figure of model results
+```{r}
+tar_read(table_models_results) |>
+  dplyr::filter(stringr::str_detect(predictor, term)) |>
+  dplyr::mutate(model = case_when(
+    stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
+    .default = "Unadjusted"
+  )) |>
+  ggplot2::ggplot(aes(
+    y = predictor,
+    x = estimate,
+    xmin = estimate - std.error,
+    xmax = estimate + std.error,
+    colour = model
+  )) +
+  geom_pointrange(position = position_dodge(
+    width = 0.2
+  )) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  facet_grid(cols = vars(outcome))
+```

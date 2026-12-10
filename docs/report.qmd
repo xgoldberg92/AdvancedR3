@@ -45,10 +45,12 @@ tar_read(table_models_results) |>
   dplyr::filter(stringr::str_detect(predictor, term)) |>
   dplyr::select(-term, -statistic, -p.value) |>
   dplyr::mutate(
-    dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2))) |> 
+    dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2))
+  ) |>
   dplyr::mutate(
     estimate_se = glue::glue("{estimate} ({std.error})"),
-    .after = model) |>
-  dplyr::select(-estimate, -std.error) |> 
+    .after = model
+  ) |>
+  dplyr::select(-estimate, -std.error) |>
   knitr::kable()
 ```
