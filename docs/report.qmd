@@ -38,7 +38,7 @@ tar_read(plot_counts)
 ## Results: Models
 ```{r}
 #| label: tbl-models-results
-#| tbl-cap: "Models Results"
+#| tbl-cap: "Results of the ligistical regressions"
 
 tar_read(table_models_results)|>
   knitr::kable()
