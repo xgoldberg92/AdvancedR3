@@ -54,3 +54,9 @@ tar_read(table_models_results) |>
   dplyr::select(-estimate, -std.error) |>
   knitr::kable()
 ```
+
+## Visualizing model results
+```{r}
+
+```
+

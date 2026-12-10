@@ -91,3 +91,30 @@ fit_all_models <- function(models_list, data) {
       .before = tidyselect::everything()
     )
 }
+
+#' Create a plot from model results
+#'
+#' @param results Tibble from fit_all_models function
+#'
+#' @returns A whiskers plot of estimate and st.dev
+
+create_plot_model_results <- function(results) {
+  results |>
+    dplyr::filter(stringr::str_detect(predictor, term)) |>
+    dplyr::mutate(model = case_when(
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
+      .default = "Unadjusted"
+    )) |>
+    ggplot2::ggplot(aes(
+      y = predictor,
+      x = estimate,
+      xmin = estimate - std.error,
+      xmax = estimate + std.error,
+      colour = model
+    )) +
+    geom_pointrange(position = position_dodge(
+      width = 0.2
+    )) +
+    geom_vline(xintercept = 1, linetype = "dashed") +
+    facet_grid(cols = vars(outcome))
+}
