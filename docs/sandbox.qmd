@@ -178,3 +178,13 @@ fit_all_models <- function(models_list, data) {
 }
 ```
 
+## Extracting info from the formula
+```{r}
+tar_read(table_models_results) |> 
+  mutate(
+    outcome = word(model, 1),
+    predictor = word(model, 3),
+    .before = everything()
+  )
+```
+
