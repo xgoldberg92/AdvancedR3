@@ -12,6 +12,8 @@ format: html
 
 library("targets")
 library("tidyverse")
+library("ggplot2")
+
 tar_config_set(store = here::here("_targets"))
 cv_risk <- tar_read(cv_risk)
 ```
@@ -57,6 +59,10 @@ tar_read(table_models_results) |>
 
 ## Visualizing model results
 ```{r}
+#| label: fig-model-visualization
+#| fig-cap: "Visualization of model results"
 
+
+tar_read(plot_model_results)
 ```
 

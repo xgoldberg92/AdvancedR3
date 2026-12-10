@@ -78,14 +78,18 @@ list(
   tar_target(
     name = models_list,
     command = list(
-      outcome_death ~ score2_10y+age+gender+smoking+alcohol_use,
+      outcome_death ~ score2_10y + age + gender + smoking + alcohol_use,
       outcome_death ~ score2_10y,
-      outcome_any_cv_event ~ score2_10y+age+gender+smoking+alcohol_use,
+      outcome_any_cv_event ~ score2_10y + age + gender + smoking + alcohol_use,
       outcome_any_cv_event ~ score2_10y,
-      outcome_death ~ ascvd_pce_10y+age+gender+smoking+alcohol_use,
+      outcome_death ~ ascvd_pce_10y + age + gender + smoking + alcohol_use,
       outcome_death ~ ascvd_pce_10y,
-      outcome_any_cv_event ~ ascvd_pce_10y+age+gender+smoking+alcohol_use,
+      outcome_any_cv_event ~ ascvd_pce_10y + age + gender + smoking + alcohol_use,
       outcome_any_cv_event ~ ascvd_pce_10y
     )
+  ),
+  tar_target(
+    name = plot_model_results,
+    command = create_plot_model_results(table_models_results)
   )
 )
